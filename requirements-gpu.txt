@@ -1,0 +1,5 @@
+# Библиотеки CUDA 12 для Whisper на видеокартах NVIDIA (ctranslate2 ищет их в venv\Lib\site-packages\nvidia).
+# Ставятся install.ps1 автоматически, если в компьютере есть видеокарта NVIDIA (или вручную: -r requirements-gpu.txt).
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cuda-nvrtc-cu12==12.9.86
+nvidia-cudnn-cu12==9.27.0.42

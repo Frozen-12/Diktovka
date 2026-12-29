@@ -1,0 +1,18 @@
+# Окружение и кэши (ставятся install.ps1, в репозиторий не входят)
+venv/
+python/
+uv/
+.cache/
+__pycache__/
+*.pyc
+
+# Скачанные модели и логи
+models/
+*.log
+
+# Личные настройки (создаётся при первом запуске)
+config.json
+config.json.tmp
+
+# Служебные файлы NVIDIA/Windows
+NVIDIA Corporation/
