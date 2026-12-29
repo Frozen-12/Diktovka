@@ -65,14 +65,22 @@ def save_cfg(cfg):
 
 
 def add_cuda_dlls():
-    # Библиотеки CUDA ставятся pip-пакетами nvidia-* – подсказываем Windows, где их искать
+    # Библиотеки CUDA ставятся pip-пакетами nvidia-* – подсказываем Windows, где их искать.
+    # Смотрим и site-packages, и каталоги из sys.path: лаунчер запускает базовый pythonw.exe
+    # с PYTHONPATH=<venv>\Lib\site-packages, тогда как sys.prefix указывает на сам Python.
     try:
         import site
         roots = site.getsitepackages() + [site.getusersitepackages()]
     except Exception:
         roots = []
     roots.append(os.path.join(sys.prefix, "Lib", "site-packages"))
+    roots += [p for p in sys.path if p]
+    seen = set()
     for r in roots:
+        r = os.path.normcase(os.path.abspath(r))
+        if r in seen:
+            continue
+        seen.add(r)
         for sub in ("cublas", "cudnn", "cuda_runtime", "cuda_nvrtc"):
             d = os.path.join(r, "nvidia", sub, "bin")
             if os.path.isdir(d):
